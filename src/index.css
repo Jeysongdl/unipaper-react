@@ -1,0 +1,119 @@
+/* =========================================
+   1. ESTILOS GLOBALES
+   ========================================= */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* =========================================
+   2. COMPONENTES UNIPAPER
+   ========================================= */
+
+/* Efectos Hover para las Tarjetas de Inicio */
+.card-hover-effect {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 12px;
+}
+.card-hover-effect:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.15) !important;
+}
+
+/* Cajas de Accesos Directos a Categorías */
+.category-box {
+    background-color: white;
+    border-radius: 12px;
+    padding: 25px 15px;
+    transition: all 0.3s;
+    border: 1px solid #e9ecef;
+}
+.category-box:hover {
+    background-color: #2c3e50;
+    color: white !important;
+    transform: scale(1.05);
+}
+.category-box:hover h6, .category-box:hover h2 {
+    color: white !important;
+}
+
+/* Elementos internos de la Tarjeta de Producto */
+.product-placeholder {
+    width: 100%;
+    height: 150px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.product-price {
+    font-weight: bold;
+    color: #00A86B; /* Verde Jade */
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+.btn-primary-custom {
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 100%;
+}
+.btn-primary-custom:hover {
+    opacity: 0.9;
+}
+
+/* Tarjetas del Blog */
+.blog-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+}
+.blog-date-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #00A86B;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* =========================================
+   3. CONFIGURACIÓN DE FACTURA (Impresión)
+   ========================================= */
+.factura-print {
+    display: none;
+}
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    .factura-print, .factura-print * {
+        visibility: visible;
+    }
+    .factura-print {
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 20px;
+        font-family: 'Courier New', Courier, monospace;
+    }
+    .d-print-none {
+        display: none !important;
+    }
+}
